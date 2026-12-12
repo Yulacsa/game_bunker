@@ -1,0 +1,33 @@
+import { useState } from 'react'
+
+export type NoteMark = 'ally' | 'doubt' | 'suspect' | null
+
+export const MARKS: { value: Exclude<NoteMark, null>; icon: string; label: string }[] = [
+    { value: 'ally', icon: '🟢', label: 'Потрібен у бункері' },
+    { value: 'doubt', icon: '🟡', label: 'Сумнів' },
+    { value: 'suspect', icon: '🔴', label: 'Не потрібен' },
+]
+
+const storageKey = (roomCode: string) => `bunker-marks-${roomCode}`
+
+function load(roomCode: string): Record<string, NoteMark> {
+    try {
+        return JSON.parse(localStorage.getItem(storageKey(roomCode)) || '{}')
+    } catch {
+        return {}
+    }
+}
+
+export function useMarks(roomCode: string) {
+    const [marks, setMarks] = useState<Record<string, NoteMark>>(() => load(roomCode))
+
+    function setMark(playerId: string, mark: NoteMark) {
+        setMarks(prev => {
+            const next = { ...prev, [playerId]: mark }
+            try { localStorage.setItem(storageKey(roomCode), JSON.stringify(next)) } catch { }
+            return next
+        })
+    }
+
+    return { marks, setMark }
+}
