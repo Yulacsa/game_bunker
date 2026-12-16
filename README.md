@@ -51,7 +51,7 @@ flowchart LR
 ## Структура репозиторію
 
 ```
-bunker/
+game_bunker/
 ├── bunker-game/            клієнт (React + Vite)
 │   └── src/
 │       ├── pages/          сторінки: Auth, Join, Home, Lobby, Game
@@ -81,8 +81,8 @@ bunker/
 **1. Отримати код**
 
 ```bash
-git clone https://github.com/Yulacsa/bunker.git
-cd bunker
+git clone https://github.com/Yulacsa/game_bunker.git
+cd game_bunker
 ```
 
 **2. Створити таблицю в базі.** У Supabase відкрий SQL Editor → New query, встав увесь вміст [`server/supabase-setup.sql`](server/supabase-setup.sql) і натисни Run. Скрипт можна запускати повторно.
